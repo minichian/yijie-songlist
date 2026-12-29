@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>苡潔歌單 - 甜歌與抒情歌專屬互動點歌本</title>
+  <style>
+    :root {
+      --pink-soft: #ffb7c5;
+      --pink-main: #ff7aa2;
+      --pink-deep: #e85d88;
+      --lav-soft: #e0d6ff;
+      --lav-main: #c8b6ff;
+      --lav-deep: #8b74e8;
+      --cream: #fffaf5;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: rgba(255, 255, 255, 0.94);
+      --border: rgba(255, 183, 197, 0.55);
+      --text-main: #3d2c4a;
+      --text-sub: #745f85;
+      --text-muted: #9a87a9;
+      --shadow-sm: 0 4px 14px rgba(157, 141, 241, 0.12);
+      --shadow-md: 0 10px 30px rgba(255, 122, 162, 0.16);
+      --shadow-lg: 0 20px 50px rgba(61, 44, 74, 0.22);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 183, 197, 0.6) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(200, 182, 255, 0.6) 0%, transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(255, 224, 232, 0.7) 0%, transparent 50%),
+        linear-gradient(135deg, #fffaf5 0%, #fff2f6 48%, #f4efff 100%);
+      background-attachment: fixed;
+      padding: 20px 14px 60px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Header */
+    .hero {
+      border-radius: var(--radius-xl);
+      padding: 32px 24px 26px;
+      text-align: center;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255, 183, 197, 0.2), rgba(200, 182, 255, 0.2), rgba(255, 250, 245, 0.3));
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      color: var(--pink-deep);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #e85d88 0%, #a86ef0 55%, #ff7aa2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      color: var(--text-sub);
+      font-size: clamp(0.92rem, 2.4vw, 1.08rem);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(200, 182, 255, 0.45);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .stat-pill strong {
+      color: var(--pink-deep);
+      font-size: 13px;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--pink-main), var(--lav-deep));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(255, 122, 162, 0.34);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(255, 122, 162, 0.44);
+    }
+
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--lav-deep);
+      border: 1px solid rgba(157, 141, 241, 0.45);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(157, 141, 241, 0.12);
+    }
+
+    .btn-soft:hover {
+      background: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Controls Panel */
+    .controls {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .controls-top {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .controls-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      font-size: 15px;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 40px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-main);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 3px rgba(255, 183, 197, 0.38);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffe8ef;
+      color: var(--pink-deep);
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-search.show {
+      display: flex;
+    }
+
+    .artist-select {
+      padding: 11px 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(200, 182, 255, 0.65);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-main);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      min-width: 185px;
+      cursor: pointer;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: rgba(255, 240, 245, 0.9);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+
+    .view-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--text-sub);
+    }
+
+    .view-btn.active {
+      background: #fff;
+      color: var(--pink-deep);
+      box-shadow: 0 2px 8px rgba(232, 93, 136, 0.16);
+    }
+
+    /* Category Pills */
+    .category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 183, 197, 0.65);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .cat-pill:hover {
+      background: #fff0f5;
+      color: var(--pink-deep);
+      border-color: var(--pink-main);
+    }
+
+    .cat-pill.active {
+      background: linear-gradient(135deg, var(--pink-main), var(--lav-deep));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(255, 122, 162, 0.3);
+    }
+
+    .cat-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 183, 197, 0.28);
+      color: var(--pink-deep);
+    }
+
+    .cat-pill.active .cat-count {
+      background: rgba(255, 255, 255, 0.28);
+      color: #fff;
+    }
+
+    /* Status row */
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 4px 14px;
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .reset-filter-btn {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border);
+      color: var(--pink-deep);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Songs Grid */
+    .songs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .song-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .song-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--pink-soft);
+    }
+
+    .song-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--pink-soft), var(--lav-main));
+    }
+
+    .song-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .song-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .song-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #ffe6ee, #efe8ff);
+      border: 1px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(157, 141, 241, 0.14);
+    }
+
+    .song-text {
+      min-width: 0;
+    }
+
+    .song-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      word-break: break-word;
+      line-height: 1.3;
+    }
+
+    .song-artist {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .song-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      background: #fff2f6;
+      color: #c94670;
+      border: 1px solid #ffd1df;
+    }
+
+    .tag-badge.ballad {
+      background: #f3efff;
+      color: #6b52c9;
+      border-color: #dcd0ff;
+    }
+
+    .tag-badge.special {
+      background: #fff6e8;
+      color: #b86f1c;
+      border-color: #ffe0b2;
+    }
+
+    .tag-badge.muted {
+      background: #f7f4f9;
+      color: var(--text-muted);
+      border-color: #e8e0ee;
+    }
+
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #fff0f5;
+      color: var(--pink-deep);
+      border: 1px solid #ffc9da;
+      flex-shrink: 0;
+    }
+
+    .mini-btn:hover {
+      background: var(--pink-main);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Songs List View */
+    .songs-list {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid rgba(255, 183, 197, 0.28);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .list-row:last-child {
+      border-bottom: none;
+    }
+
+    .list-row:hover {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .list-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .list-num {
+      font-size: 12px;
+      color: var(--text-muted);
+      width: 34px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .list-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+      min-width: 0;
+    }
+
+    .list-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .list-artist {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .list-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .list-tags {
+      display: flex;
+      gap: 5px;
+    }
+
+    @media (max-width: 600px) {
+      .list-tags {
+        display: none;
+      }
+      .list-row {
+        padding: 11px 12px;
+      }
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 50px 20px;
+      border-radius: var(--radius-lg);
+      color: var(--text-sub);
+    }
+
+    .empty-state.show {
+      display: block;
+    }
+
+    .empty-state .emoji {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    /* Random Song Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(61, 44, 74, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface-strong);
+      border: 1px solid #fff;
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 390px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px 24px 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      text-align: center;
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff0f5;
+      color: var(--pink-deep);
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: #ffd9e6;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-bottom: 8px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .random-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ffe2ec, #e8ddff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .random-song-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .random-song-artist {
+      font-size: 15px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .random-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    /* Toast Notification */
+    #toast {
+      display: none;
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2000;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background: rgba(61, 44, 74, 0.94);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(61, 44, 74, 0.35);
+      align-items: center;
+      gap: 8px;
+      max-width: 92vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #toast.show {
+      display: flex;
+      animation: toastIn 0.2s ease;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. Header -->
+    <header class="hero glass">
+      <div class="hero-content">
+        <div class="hero-badge">🌸 甜歌 ✕ 抒情歌 ・ 訪客點歌本</div>
+        <h1>苡潔歌單</h1>
+        <p class="hero-sub">甜歌與抒情歌專屬互動點歌本 — 點擊歌曲即可複製「歌名 - 歌手」</p>
+
+        <div class="hero-actions">
+          <button id="randomBtn" type="button" class="btn-primary">
+            <span>🎲</span>
+            <span>隨機抽一首</span>
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <span class="stat-pill">🎵 總曲數 <strong id="statTotalSongs">0</strong> 首</span>
+          <span class="stat-pill">🎤 歌手數 <strong id="statTotalArtists">0</strong> 位</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Search & Filter Bar -->
+    <section id="controlsSection" class="controls glass" aria-label="搜尋與篩選">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="text" class="search-input" placeholder="搜尋歌名、歌手或分類標籤…" />
+          <button id="clearSearchBtn" type="button" class="clear-search" aria-label="清除搜尋">✕</button>
+        </div>
+
+        <select id="artistSelect" class="artist-select" aria-label="篩選歌手">
+          <option value="全部歌手">🎤 全部歌手</option>
+        </select>
+
+        <div class="view-toggle" role="group" aria-label="檢視模式">
+          <button id="viewGridBtn" type="button" class="view-btn active">卡片檢視</button>
+          <button id="viewListBtn" type="button" class="view-btn">清單檢視</button>
+        </div>
+      </div>
+
+      <div id="categoryFilters" class="category-bar"></div>
+    </section>
+
+    <!-- 3. Status Row -->
+    <div class="status-row">
+      <span id="statusLabel">顯示全部歌曲</span>
+      <button id="resetFiltersBtn" type="button" class="reset-filter-btn">清除篩選條件</button>
+    </div>
+
+    <!-- 4. Songs Container -->
+    <main id="songsContainer"></main>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state glass">
+      <div class="emoji">🫧</div>
+      <p style="font-weight:700; margin-bottom:6px;">找不到符合條件的歌曲</p>
+      <p style="font-size:13px;">試試看其他關鍵字、歌手，或點選上方「清除篩選條件」</p>
+    </div>
+
+    <footer>
+      苡潔歌單 ・ 訪客點歌本（點擊任一歌曲即可複製歌名與歌手）
+    </footer>
+  </div>
+
+  <!-- Random Pick Modal -->
+  <div id="randomModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="randomModalTitle">
+    <div class="modal-box">
+      <button id="closeRandomBtn" type="button" class="modal-close" aria-label="關閉">✕</button>
+      <div class="random-icon">🎲</div>
+      <h2 id="randomModalTitle" class="modal-title">今天為你抽到的是…</h2>
+      <div id="randomSongTitle" class="random-song-title">歌名</div>
+      <div id="randomSongArtist" class="random-song-artist">🎤 歌手</div>
+      <div id="randomSongTags" class="random-tags"></div>
+      <div class="modal-footer">
+        <button id="randomAgainBtn" type="button" class="btn-soft">再抽一次</button>
+        <button id="randomCopyBtn" type="button" class="btn-primary">複製點歌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite">
+    <span id="toastText">已複製點歌</span>
+  </div>
+
+  <script>
+    (function () {
+      const BASE_CATEGORIES = [
+        { key: "全部", label: "全部", icon: "✨" },
+        { key: "甜歌／可愛", label: "甜歌／可愛", icon: "🍬" },
+        { key: "抒情／悲傷", label: "抒情／悲傷", icon: "💗" },
+        { key: "古風", label: "古風", icon: "🪭" },
+        { key: "熱門／經典", label: "熱門／經典", icon: "🔥" },
+        { key: "日文", label: "日文", icon: "🌸" },
+        { key: "其他／待分類", label: "其他／待分類", icon: "🫧" },
+        { key: "台語專區(暫不開放)", label: "台語專區(暫不開放)", icon: "🎤" }
+      ];
+
+      // 完整分類標籤對應表（自動套用）
+      const TAG_MAP = {
+        "甜歌／可愛": [
+          "TA", "1234喜歡你", "喂豬", "有何不可", "吃貨", "心動節奏", "寧夏", "甜甜鹹鹹",
+          "清空", "佛系少女", "寵壞", "繁星四月", "寵護", "想起了你", "寵愛", "熬夜上癮",
+          "小哥哥", "歐巴我不傻", "小胖子", "我要吃肉肉", "小氣鬼", "大叔不要跑", "撩一下",
+          "藏不住的心跳", "烏拉拉", "少女做妖日記", "很用力", "一整個愛住你", "學貓叫",
+          "南半球與北海道", "好想你", "莫名其妙愛上你", "哎呀呀", "未經允許擅自愛你",
+          "怪我咯", "熱愛105°C的你", "萌萌哒", "陽光彩虹小白馬", "多肉少女", "LOVE MORE",
+          "做你的貓", "冷冷der聖誕節", "戀愛頻率", "小白兔遇上卡布奇諾", "錢來錢來",
+          "我想擺爛", "我要去買水彩筆", "我要養一隻小狗代替你", "小貓縫縫補補",
+          "餵豬", "小白兔遇上卡布奇诺"
+        ],
+        "抒情／悲傷": [
+          "本來", "渺小", "徹底", "我認", "小朋友", "都怪我", "我以為", "我太笨",
+          "放不下", "猜不透", "曾經你說", "我都明白", "忘了沒有", "無名無份",
+          "流著淚說分手", "等到世界顛倒"
+        ],
+        "古風": ["虞兮嘆", "雲與海", "桃花諾", "吹滅小山河"],
+        "熱門／經典": [
+          "唯一", "捨不得", "阿拉斯加海灣", "遺失的解藥", "刻在我心底的名字", "想和你看五月的晚霞"
+        ],
+        "日文": ["小小戀歌", "愛してる"],
+        "其他／待分類": [
+          "吹不熄的我", "尊嘟假嘟", "遺憾嗎", "在愛裡沒有清醒", "謝你惠顧", "白鴿烏鴉相愛的戲碼",
+          "你也", "少女變成了一隻甲蟲", "淤泥裡的花", "你跟我比夾夾", "等一個對的人", "假裝",
+          "字字誅心", "我在紐約打電話給你", "出巡", "有心者與無心者", "我要養一隻小狗代替你",
+          "我的紙飛機", "救贖者", "給我以前給他的以後", "曖昧成癮", "友誼長存", "離別開出花",
+          "如果愛忘了", "以朋友的身分", "天下的烏鴉一般黑", "凌晨四點半", "過", "偏偏晚婚",
+          "我想擺爛", "最好不要再遇見你", "沉默的羔羊", "可是他叫我寶A", "深情有限",
+          "會開花的雲", "這麼多年", "季節更替", "這雨下得好大", "你答應我的事", "只是時間不湊巧",
+          "九十九次我愛他", "若無你我欲去佗位", "別問他為什麼哭泣", "終於等到這一句",
+          "我不是恐婚", "以為這次會不一樣", "離開我的依賴", "可笑", "聊聊", "一點點",
+          "可以不是你", "i love u", "捨得", "只字未提", "冥囍", "瘋子傻子", "撤退", "流心",
+          "深淵的夢境", "失眠的人", "甲乙丙丁", "是你", "減傷", "我做了個夢",
+          "我的紙飛機1", "友誼長存5", "離別開出花1", "如果愛忘了1", "凌晨四點半3",
+          "這麼多年1", "若無你我裕去佗位", "別問他為什麼哭泣1", "我會等3", "想你想瘋了4",
+          "再見煙火1"
+        ],
+        "台語專區(暫不開放)": [
+          "愛甲超過", "愛到才知痛", "愛你無條件", "無字的情批", "家後", "我愛過", "心狠手辣", "無人熟識"
+        ]
+      };
+
+      // 建立 歌名 -> 標籤 Set 快速查詢（支援去除尾碼數字與括號備註比對）
+      const TITLE_TAG_LOOKUP = {};
+      function normTitle(t) {
+        return String(t || "").trim().replace(/\s+/g, "").toLowerCase();
+      }
+      Object.keys(TAG_MAP).forEach(function (cat) {
+        TAG_MAP[cat].forEach(function (songName) {
+          var key = normTitle(songName);
+          if (!TITLE_TAG_LOOKUP[key]) TITLE_TAG_LOOKUP[key] = [];
+          if (TITLE_TAG_LOOKUP[key].indexOf(cat) === -1) TITLE_TAG_LOOKUP[key].push(cat);
+        });
+      });
+
+      function autoTagsFor(title, presetTags) {
+        var tags = Array.isArray(presetTags) ? presetTags.slice() : [];
+        var candidates = [
+          normTitle(title),
+          normTitle(String(title).replace(/[0-9]+$/g, "")),
+          normTitle(String(title).replace(/[（(].*?[）)]/g, ""))
+        ];
+        candidates.forEach(function (c) {
+          if (c && TITLE_TAG_LOOKUP[c]) {
+            TITLE_TAG_LOOKUP[c].forEach(function (tag) {
+              if (tags.indexOf(tag) === -1) tags.push(tag);
+            });
+          }
+        });
+        return tags;
+      }
+
+      // 完整內建歌單資料（來自「錢錢歌單」試算表）
+      const RAW_ARTIST_SONGS = [
+        ["Hello Nico", ["花"]],
+        ["小緣＆嗷叔", ["騙賴"]],
+        ["呂口口", ["失憶"]],
+        ["陳雪凝", ["綠色"]],
+        ["小潘潘x小峰峰", ["學貓叫"]],
+        ["錘娜麗莎", ["我太笨"]],
+        ["覆予", ["等霧散去"]],
+        ["艾辰", ["錯位時空"]],
+        ["楊胖雨", ["這就是愛嗎"]],
+        ["艾薇", ["失重前幸福"]],
+        ["徐若瑄", ["好眼淚壞眼淚"]],
+        ["劉至佳", ["你的眼睛像星星"]],
+        ["王晴", ["字字誅心"]],
+        ["張葉蕾", ["藏"]],
+        ["許一鳴", ["想你想瘋了4"]],
+        ["黃奇斌", ["若無你我裕去佗位"]],
+        ["向蕙玲", ["愛甲超過"], ["台語專區(暫不開放)"]],
+        ["黃乙玲", ["愛到才知痛", "愛你無條件", "無字的情批"], ["台語專區(暫不開放)"]],
+        ["江蕙", ["家後", "我愛過", "心狠手辣", "無人熟識"], ["台語專區(暫不開放)"]],
+        ["Big 2 Music", ["魔"]],
+        ["鄭茵生", ["稻草"]],
+        ["李楚楚", ["替補"]],
+        ["張杰", ["他不懂"]],
+        ["煙(許佳豪)", ["刪了吧(抒情女版)"]],
+        ["DJ小魚兒", ["黑桃A"]],
+        ["錦繡二重唱", ["我的快樂"]],
+        ["JC", ["說散就散"]],
+        ["羅美玲", ["愛一直閃亮"]],
+        ["何曼婷", ["我要吃肉肉"]],
+        ["陳一彤", ["一整個愛住你"]],
+        ["艾怡良", ["我不知道愛是什麼"]],
+        ["周星星", ["毒藥"]],
+        ["洋瀾一", ["只是時間不湊巧"]],
+        ["南方凱", ["離別開出花1"]],
+        ["徐薇", ["以為這次會不一樣"]],
+        ["黃齡", ["嘆"]],
+        ["林采欣", ["可樂"]],
+        ["蔣雪兒", ["愛河"]],
+        ["王蓉", ["紅燒肉"]],
+        ["大年", ["她不是"]],
+        ["祖娅纳惜", ["孤勇者"]],
+        ["阿桑", ["葉子"]],
+        ["胡楊琳", ["香水有毒"]],
+        ["李雅薇", ["我們的記念"]],
+        ["周二珂", ["走在冷風中"]],
+        ["風小箏", ["別丟下我不管"]],
+        ["Kundie", ["再愛就不禮貌了"]],
+        ["947.ASH", ["Titok baby"]],
+        ["杏沙子", ["小小戀歌"]],
+        ["戚薇", ["如果愛忘了1"]],
+        ["王艷薇", ["離開我的依賴"]],
+        ["高鈴", ["愛してる"]],
+        ["也可", ["不如"]],
+        ["同恩", ["本來"]],
+        ["蘇晗", ["天知道"]],
+        ["王雨桐", ["丟了你"]],
+        ["王詩安", ["愛存在"]],
+        ["閩男人", ["中國老總"]],
+        ["尹昔眠", ["置身事外"]],
+        ["張若凡", ["如何忘記你"]],
+        ["李夢尹", ["雨下的瞬間"]],
+        ["比莉", ["Dear John"]],
+        ["裘海正", ["愛我的人和我愛的人"]],
+        ["江美琪", ["繞"]],
+        ["輕鬆玩樂團", ["看清"]],
+        ["小炎同學", ["天下的烏鴉一般黑"]],
+        ["周深", ["聊聊"]],
+        ["Bomb比爾", ["1022"]],
+        ["邱振哲", ["太陽"]],
+        ["張遠", ["嘉賓"]],
+        ["Sweety", ["櫻花草"]],
+        ["毒藥", ["季節更替"]],
+        ["周林楓", ["遺憾嗎"]],
+        ["動力火車", ["我很好騙"]],
+        ["小可樂", ["做你的貓"]],
+        ["林憶蓮", ["至少還有你"]],
+        ["程jiajia", ["第幾個寶貝"]],
+        ["大張偉", ["陽光彩虹小白馬"]],
+        ["單依純", ["續寫"]],
+        ["容祖兒", ["揮著翅膀的女孩"]],
+        ["指尖笑", ["淤泥裡的花"]],
+        ["王賀", ["凌晨四點半3"]],
+        ["芊芊龍", ["一點點"]],
+        ["李俊佑、小潘潘", ["寵壞"]],
+        ["告五人", ["唯一"]],
+        ["金漁", ["問風"]],
+        ["王藍茵", ["惡作劇"]],
+        ["潘嘉麗", ["說不哭"]],
+        ["卓義峰", ["再見煙火1"]],
+        ["施文彬", ["誰是老大"]],
+        ["Sasablue", ["戀愛頻率"]],
+        ["何耀珊", ["做你的公主", "你的肩膀"]],
+        ["蕭蕭", ["握不住的他"]],
+        ["Ciyo", ["未經允許擅自愛你"]],
+        ["白小白", ["我愛你不問歸期", "愛不得忘不捨"]],
+        ["詹雯婷", ["命運火焰"]],
+        ["戰學文", ["我要養一隻小狗代替你"]],
+        ["水繪", ["尊嘟假嘟"]],
+        ["王唯旖", ["捨得"]],
+        ["賀敬軒", ["走心"]],
+        ["孫盛希", ["恆溫"]],
+        ["林貝貝", ["差點"]],
+        ["閻亦格", ["也可以"]],
+        ["二狗子", ["天上飛(幼兒版)"]],
+        ["溫奕心", ["一路生花"]],
+        ["藍又時", ["孤單心事"]],
+        ["丁丁", ["愛要坦蕩蕩"]],
+        ["吳汶芳", ["孤獨的總和"]],
+        ["藝寶寶", ["一個人的後來"]],
+        ["王欣宇", ["1234喜歡你", "烏拉拉"]],
+        ["劉若英", ["我們沒有在一起"]],
+        ["阮研霏", ["救贖者"]],
+        ["曾瑋忠", ["出巡"]],
+        ["程今", ["白鴿烏鴉相愛的戲碼"]],
+        ["蘇蘇芸", ["冥囍"]],
+        ["彤彤", ["吃貨"]],
+        ["井朧", ["不刪"]],
+        ["韓安旭", ["不在"]],
+        ["岑寧兒", ["追光者"]],
+        ["劉瑞琦", ["來不及"]],
+        ["語音表哥", ["你跟我比夾夾"]],
+        ["賀子玲", ["我想擺爛"]],
+        ["張老闆", ["干飯人之歌"]],
+        ["王大娘", ["少女做妖日記"]],
+        ["Ayo97", ["感謝你曾經來過"]],
+        ["姚曉棠", ["會開花的雲"]],
+        ["葉炫清", ["我的紙飛機1"]],
+        ["吾橋有水", ["少女變成了一隻甲蟲"]],
+        ["TFBOYS", ["寵愛"]],
+        ["雪二", ["漸冷"]],
+        ["吳克群", ["殘廢"]],
+        ["南拳媽媽", ["下雨天"]],
+        ["聞人聽書", ["虞兮嘆"]],
+        ["Ayi", ["心動節奏"]],
+        ["兔子牙", ["繁星四月", "小白兔遇上卡布奇诺"]],
+        ["井柏然", ["愛情掉在哪裡"]],
+        ["夕西", ["歐巴我不傻"]],
+        ["阿肆", ["熱愛105°C的你"]],
+        ["傅又宣", ["愛這件事情"]],
+        ["戴愛玲", ["不想聽見的歌"]],
+        ["韓小欠", ["你是我曾經拚了命愛的人"]],
+        ["魏如萱", ["我在紐約打電話給你"]],
+        ["任夏", ["有心者與無心者"]],
+        ["L(桃籽)", ["走盡"]],
+        ["張宇佳", ["嗜好"]],
+        ["棉子", ["勇氣"]],
+        ["小愛與花兒樂隊", ["哎呀呀"]],
+        ["楊舒然", ["撩一下"]],
+        ["程響", ["想起了你"]],
+        ["洪珮瑜", ["踮起腳尖愛"]],
+        ["李毓芬", ["是我不夠好"]],
+        ["呂薔", ["你懂我說的嗎"]],
+        ["菲道爾", ["友誼長存5"]],
+        ["張妙格", ["我期待的不是雪"]],
+        ["李發發", ["我還相信愛但我不找了"]],
+        ["田元", ["別問他為什麼哭泣1"]],
+        ["陳忻月", ["煙幕", "炙愛(可能會翻車)"]],
+        ["朱俐靜", ["存在的力量", "一千萬次的淚水"]],
+        ["金莎", ["換季", "不可思議"]],
+        ["金池", ["誰不是", "我陪你熬過了苦"]],
+        ["張靚穎", ["就算", "終於等到你"]],
+        ["李榮浩", ["不遺憾", "烏梅子醬"]],
+        ["盧廣仲", ["魚仔", "刻在我心底的名字"]],
+        ["王菲", ["匆匆那年", "百年孤寂"]],
+        ["旺仔小喬", ["年輪", "靜悄悄"]],
+        ["卿池", ["觸及", "你看啊"]],
+        ["司南", ["冬眠", "吹滅小山河"]],
+        ["井迪", ["失控", "追光旅行", "如何不再讓我去想你"]],
+        ["你的上好佳", ["白鴿", "愛存在"]],
+        ["陳墨一", ["謝你惠顧", "你答應我的事", "我不是恐婚"]],
+        ["Keykey", ["醫術家", "當想你成為習慣"]],
+        ["喻言家", ["不了了之", "窮極一生到不了的天堂"]],
+        ["王貳浪", ["像魚", "往後餘生"]],
+        ["小藍背心", ["我想你了", "目及皆是你"]],
+        ["蘇星婕", ["清空", "等一場大雨"]],
+        ["陳壹千", ["仗著", "就當他沒來過"]],
+        ["馮提莫", ["空心", "佛系少女"]],
+        ["曾靜玟", ["不快樂", "微笑的倒影"]],
+        ["陳文非", ["孤獨頌歌", "撤退"]],
+        ["品冠", ["我以為", "門沒鎖"]],
+        ["UU", ["氣象站台", "那女孩對我說"]],
+        ["範倪Liu", ["我都明白", "南半球與北海道"]],
+        ["童可可", ["怪我咯", "萌萌哒"]],
+        ["池魚", ["假裝", "姑娘別哭泣"]],
+        ["元若藍", ["半情歌", "九十九次我愛他"]],
+        ["趙芷彤", ["甜甜鹹鹹", "多肉少女"]],
+        ["蔡佩軒", ["雨季", "聽不見的愛情"]],
+        ["秋原依", ["最近刪除", "如果說遺憾"]],
+        ["承桓", ["婚紗", "我會等3"]],
+        ["劉亦心", ["熬夜上癮", "小貓縫縫補補"]],
+        ["溫嵐", ["傻瓜", "聽我唱歌"]],
+        ["宋鹽球", ["擺爛說", "錢來錢來"]],
+        ["不是花火呀", ["TA", "愛的回歸線"]],
+        ["夢然", ["是你", "笑著原諒"]],
+        ["丁芙妮", ["過", "只是太愛你"]],
+        ["蘇盈之", ["過得去", "幸福就好", "不應該勇敢"]],
+        ["華晨宇", ["易燃易爆炸", "煙火裡的塵埃", "好想愛這個世界啊"]],
+        ["閻韋伶", ["很用力", "傻孩子", "我知道"]],
+        ["Tank", ["非你莫屬", "專屬天使", "給我你的愛"]],
+        ["陳小滿", ["有染", "等十三月", "愛是獎勵還是懲罰"]],
+        ["劉力揚", ["禮物", "談感情", "眼淚笑了"]],
+        ["徐佳瑩", ["真的傻", "失落沙洲", "你敢不敢"]],
+        ["李佳薇", ["煎熬(兩倍歌單)", "大火", "一愛不朽", "像天堂的懸崖", "甲乙丙丁", "我做了個夢"]],
+        ["黃美珍", ["途中", "夠好", "只怕想家"]],
+        ["黃霄雲", ["夢返", "星辰大海", "還可以愛嗎"]],
+        ["趙乃吉", ["誤愛", "渺小", "曾經你說", "十字路口", "給我以前給他的以後"]],
+        ["林芯儀", ["等一個人", "道聽塗說", "以後以後"]],
+        ["劉增瞳", ["你怕不怕失去我", "我是真的愛過你", "多想留在你身邊"]],
+        ["林小柯", ["我要", "記得很清楚", "i love u"]],
+        ["盧盧快閉嘴", ["字字句句", "等到世界顛倒", "瘋子傻子"]],
+        ["余又", ["骨刺", "曖昧成癮", "深淵的夢境"]],
+        ["陳華", ["減傷", "這麼多年1", "想和你看五月的晚霞"]],
+        ["季彥霖", ["恍如昨天", "多想愛你", "情緒失控"]],
+        ["王理文", ["寵護", "影子", "分手關係"]],
+        ["葛雨晴", ["小尾巴", "小胖子", "小氣鬼"]],
+        ["胡艾彤", ["餵豬", "小哥哥", "大叔不要跑"]],
+        ["藍心羽", ["記憶停留", "星辰不墜落", "阿拉斯加海灣"]],
+        ["阿YueYue", ["當作", "雲與海", "一分一寸"]],
+        ["范茹", ["別問我好不好", "後來你在哪", "等一個對的人"]],
+        ["韋禮安", ["慢慢等", "還是會", "心醉心醉", "如果可以"]],
+        ["徐心愉", ["霧裡", "自愈", "自娛自樂", "無名無份"]],
+        ["yihuik苡慧", ["小雨天氣", "銀河與星斗", "遺失的解藥", "生日快樂"]],
+        ["弦子", ["天真", "捨不得", "沿海地帶", "你是你的"]],
+        ["李千娜", ["心花開", "查某囝仔", "愛到站了", "不曾回來過"]],
+        ["家家", ["命運", "填空", "家家酒", "我沒資格"]],
+        ["孫燕姿", ["遇見", "天黑黑", "第一天", "我懷念的"]],
+        ["曾沛慈", ["夠愛", "淚了", "一個人想著一個人", "不過失去了一點點", "失眠的人"]],
+        ["張芸京", ["偏愛", "黑裙子", "我不愛你了", "讓我照顧你"]],
+        ["蘇打綠", ["無眠", "小情歌", "小宇宙", "我好想你", "無與倫比的美麗"]],
+        ["蕭亞軒", ["衝動", "不遠", "錯的人", "愛的主打歌", "最熟悉的陌生人"]],
+        ["胡66", ["都怪我", "他知道", "死性不改", "後來遇見他"]],
+        ["梁文音", ["三個願望", "愛一直存在", "哭過就好了", "最幸福的事", "分手後不要做朋友"]],
+        ["朱主愛", ["好想你", "藏不住的心跳", "莫名其妙愛上你", "冷冷der聖誕節"]],
+        ["莊心研", ["徹底", "放過自己", "流著淚說分手", "再沒見你的身分"]],
+        ["小阿七", ["領地", "從前說", "偏偏晚婚", "五十年以後", "致最愛的你"]],
+        ["戴羽彤", ["來遲", "我認", "騙子", "想到你", "可以不是你"]],
+        ["張碧晨", ["騙", "籠", "你也", "流心", "下一秒", "光的方向"]],
+        ["羊羊", ["忙著", "明明我", "真的不快樂", "說放下就放下", "深情有限", "這雨下得好大", "可笑"]],
+        ["陳零九", ["你他我", "已讀不回", "天亮請睜眼", "天黑請閉眼", "看見你的聲音", "可是他叫我寶A"]],
+        ["郭采潔", ["狠狠哭", "該忘了", "笨的可以", "你在不在", "誠實地想你", "又圓了月亮"]],
+        ["卓文萱", ["夠了", "一句話", "幸福氧氣", "一秒也好", "Super No.1", "想飛的自由落體", "永不消失的彩虹"]],
+        ["周杰倫", ["星晴", "安靜", "退後", "晴天", "擱淺", "七里香", "不愛我就拉倒"]],
+        ["任然", ["然後呢", "疑心病", "小朋友", "飛鳥和蟬", "無人之島", "愛過的人", "有可能的夜晚"]],
+        ["田馥甄", ["渺小", "小幸運", "不醉不會", "還是要幸福", "我真的受傷了", "寂寞寂寞就好", "你就不要想起我"]],
+        ["王心凌", ["愛你", "大眠", "當你", "不哭", "愛太空", "Honey", "愛的天靈靈"]],
+        ["郭靜", ["心牆", "知道", "麻雀", "想個不停", "不藥而癒", "下一個天亮", "我不想忘記你", "陪著我的時候想著他"]],
+        ["王靖雯", ["唉", "討", "追", "幾回", "好戲", "空歡喜", "說說話", "忽而今夏", "忘了沒有", "遺憾也值得", "揉碎夜的光", "終於等到這一句"]],
+        ["郁可唯", ["指望", "暖心", "傷不起", "放不下", "微加幸福", "時間煮雨", "獨家記憶", "路過人間", "好朋友只是朋友"]],
+        ["林俊傑", ["她說", "學不會", "小酒窩", "美人魚", "偉大的渺小", "愛笑的眼睛", "黑夜問白天", "那些你很冒險的夢"]],
+        ["Alin", ["摯友", "失戀無罪", "寂寞不痛", "忘記擁抱", "我能體諒", "有一種悲傷", "你是我的歌", "吹不熄的我", "幸福了然後呢", "好朋友的祝福", "現在我很幸福", "分手是需要練習的", "給我一個理由忘記"]],
+        ["張惠妹", ["掉了", "人質", "聽海", "記得", "身後", "趁早", "我要快樂", "連名帶姓", "我最親愛的", "如果你也聽說"]],
+        ["于冬然", ["反正", "聽說你", "可是我", "故事很短", "誰在幸福呢", "能不能放過我", "以朋友的身分", "沉默的羔羊", "在愛裡沒有清醒", "只字未提"]],
+        ["鄧紫棋", ["泡沫", "倒數", "愛你"]],
+        ["楊丞琳", ["雨愛", "曖昧", "慶祝"]],
+        ["F.I.R", ["星火", "刺鳥", "Lydia"]],
+        ["丁噹", ["親人", "洋蔥", "一半"]],
+        ["張紹涵", ["破繭", "不痛", "C大調"]],
+        ["梁靜茹", ["問", "勇氣", "慢冷"]]
+      ];
+
+      // 建立唯讀歌曲陣列
+      const songs = [];
+      RAW_ARTIST_SONGS.forEach(function (entry) {
+        var artist = entry[0];
+        var titles = entry[1];
+        var preset = entry[2] || [];
+        titles.forEach(function (title) {
+          songs.push({
+            title: title,
+            artist: artist,
+            tags: autoTagsFor(title, preset)
+          });
+        });
+      });
+
+      // 篩選與檢視狀態
+      let activeCategory = "全部";
+      let activeArtist = "全部歌手";
+      let searchQuery = "";
+      let viewMode = "grid";
+      let currentRandomSong = null;
+      let toastTimer = null;
+
+      // DOM
+      const statTotalSongs = document.getElementById("statTotalSongs");
+      const statTotalArtists = document.getElementById("statTotalArtists");
+      const randomBtn = document.getElementById("randomBtn");
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const artistSelect = document.getElementById("artistSelect");
+      const viewGridBtn = document.getElementById("viewGridBtn");
+      const viewListBtn = document.getElementById("viewListBtn");
+      const categoryFilters = document.getElementById("categoryFilters");
+      const statusLabel = document.getElementById("statusLabel");
+      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+      const songsContainer = document.getElementById("songsContainer");
+      const emptyState = document.getElementById("emptyState");
+
+      // Random Modal
+      const randomModal = document.getElementById("randomModal");
+      const closeRandomBtn = document.getElementById("closeRandomBtn");
+      const randomSongTitle = document.getElementById("randomSongTitle");
+      const randomSongArtist = document.getElementById("randomSongArtist");
+      const randomSongTags = document.getElementById("randomSongTags");
+      const randomAgainBtn = document.getElementById("randomAgainBtn");
+      const randomCopyBtn = document.getElementById("randomCopyBtn");
+
+      // Toast
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toastText");
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2300);
+      }
+
+      function copyToClipboard(text, message) {
+        var success = false;
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          success = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (e) {
+          success = false;
+        }
+        showToast(message || ("已複製點歌：" + text));
+        if (!success && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+      }
+
+      function getTagClass(tag) {
+        if (tag === "抒情／悲傷" || tag === "古風") return "ballad";
+        if (tag === "熱門／經典" || tag === "台語專區(暫不開放)") return "special";
+        if (tag === "其他／待分類") return "muted";
+        return "";
+      }
+
+      function getIconForTags(tags) {
+        var primary = tags && tags[0] ? tags[0] : "";
+        var found = BASE_CATEGORIES.find(function (c) { return c.key === primary; });
+        return found ? found.icon : "🎵";
+      }
+
+      function initStatsAndArtists() {
+        statTotalSongs.textContent = songs.length;
+        var map = {};
+        songs.forEach(function (s) {
+          map[s.artist] = (map[s.artist] || 0) + 1;
+        });
+        var artists = Object.keys(map).sort(function (a, b) {
+          return a.localeCompare(b, "zh-Hant");
+        });
+        statTotalArtists.textContent = artists.length;
+
+        artistSelect.innerHTML = '<option value="全部歌手">🎤 全部歌手</option>';
+        artists.forEach(function (a) {
+          var opt = document.createElement("option");
+          opt.value = a;
+          opt.textContent = a + "（" + map[a] + "）";
+          artistSelect.appendChild(opt);
+        });
+      }
+
+      function renderCategories() {
+        categoryFilters.innerHTML = "";
+        BASE_CATEGORIES.forEach(function (cat) {
+          var count = cat.key === "全部"
+            ? songs.length
+            : songs.filter(function (s) { return s.tags.indexOf(cat.key) !== -1; }).length;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cat-pill" + (activeCategory === cat.key ? " active" : "");
+          btn.innerHTML =
+            "<span>" + cat.icon + "</span>" +
+            "<span>" + escapeHtml(cat.label) + "</span>" +
+            '<span class="cat-count">' + count + "</span>";
+          btn.addEventListener("click", function () {
+            activeCategory = cat.key;
+            renderCategories();
+            renderSongs();
+          });
+          categoryFilters.appendChild(btn);
+        });
+      }
+
+      function getFiltered() {
+        var q = searchQuery.trim().toLowerCase();
+        var list = [];
+        for (var i = 0; i < songs.length; i++) {
+          var s = songs[i];
+          var matchCat = activeCategory === "全部" || s.tags.indexOf(activeCategory) !== -1;
+          var matchArtist = activeArtist === "全部歌手" || s.artist === activeArtist;
+          var matchQ = !q ||
+            s.title.toLowerCase().indexOf(q) !== -1 ||
+            s.artist.toLowerCase().indexOf(q) !== -1 ||
+            s.tags.some(function (t) { return t.toLowerCase().indexOf(q) !== -1; });
+          if (matchCat && matchArtist && matchQ) {
+            list.push(s);
+          }
+        }
+        return list;
+      }
+
+      function renderSongs() {
+        var filtered = getFiltered();
+        statusLabel.textContent =
+          "分類：" + activeCategory +
+          (activeArtist !== "全部歌手" ? " ・ 歌手：" + activeArtist : "") +
+          "（共 " + filtered.length + " 首）";
+
+        songsContainer.innerHTML = "";
+
+        if (filtered.length === 0) {
+          emptyState.classList.add("show");
+          return;
+        }
+        emptyState.classList.remove("show");
+
+        if (viewMode === "grid") {
+          var grid = document.createElement("div");
+          grid.className = "songs-grid";
+
+          filtered.forEach(function (s) {
+            var card = document.createElement("article");
+            card.className = "song-card";
+
+            var tagsHtml = s.tags.length > 0
+              ? s.tags.map(function (t) {
+                  return '<span class="tag-badge ' + getTagClass(t) + '">' + escapeHtml(t) + "</span>";
+                }).join("")
+              : '<span class="tag-badge muted">未分類</span>';
+
+            card.innerHTML =
+              '<div class="song-card-top">' +
+                '<div class="song-info">' +
+                  '<div class="song-icon">' + getIconForTags(s.tags) + "</div>" +
+                  '<div class="song-text">' +
+                    '<div class="song-title">' + escapeHtml(s.title) + "</div>" +
+                    '<div class="song-artist">🎤 ' + escapeHtml(s.artist) + "</div>" +
+                  "</div>" +
+                "</div>" +
+                '<button type="button" class="mini-btn" aria-label="複製點歌">複製</button>' +
+              "</div>" +
+              '<div class="song-tags">' + tagsHtml + "</div>";
+
+            card.addEventListener("click", function () {
+              copyToClipboard(s.title + " - " + s.artist);
+            });
+            grid.appendChild(card);
+          });
+
+          songsContainer.appendChild(grid);
+        } else {
+          var listEl = document.createElement("div");
+          listEl.className = "songs-list glass";
+
+          filtered.forEach(function (s, pos) {
+            var row = document.createElement("div");
+            row.className = "list-row";
+
+            var tagsHtml = s.tags.slice(0, 2).map(function (t) {
+              return '<span class="tag-badge ' + getTagClass(t) + '">' + escapeHtml(t) + "</span>";
+            }).join("");
+
+            row.innerHTML =
+              '<div class="list-left">' +
+                '<span class="list-num">' + (pos + 1) + "</span>" +
+                '<span style="font-size:16px;">' + getIconForTags(s.tags) + "</span>" +
+                '<div class="list-title-wrap">' +
+                  '<span class="list-title">' + escapeHtml(s.title) + "</span>" +
+                  '<span class="list-artist">— ' + escapeHtml(s.artist) + "</span>" +
+                "</div>" +
+              "</div>" +
+              '<div class="list-right">' +
+                '<div class="list-tags">' + tagsHtml + "</div>" +
+                '<button type="button" class="mini-btn" aria-label="複製點歌">複製</button>' +
+              "</div>";
+
+            row.addEventListener("click", function () {
+              copyToClipboard(s.title + " - " + s.artist);
+            });
+            listEl.appendChild(row);
+          });
+
+          songsContainer.appendChild(listEl);
+        }
+      }
+
+      // Random Modal
+      function pickRandom() {
+        var pool = getFiltered();
+        if (pool.length === 0) pool = songs;
+        if (pool.length === 0) {
+          showToast("目前沒有歌曲可以抽喔！");
+          return;
+        }
+        var picked = pool[Math.floor(Math.random() * pool.length)];
+        currentRandomSong = picked;
+        randomSongTitle.textContent = picked.title;
+        randomSongArtist.textContent = "🎤 " + picked.artist;
+        randomSongTags.innerHTML = picked.tags.map(function (t) {
+          return '<span class="tag-badge ' + getTagClass(t) + '">' + escapeHtml(t) + "</span>";
+        }).join("");
+        randomModal.classList.add("show");
+      }
+
+      function closeRandom() {
+        randomModal.classList.remove("show");
+      }
+
+      // Events
+      randomBtn.addEventListener("click", pickRandom);
+      closeRandomBtn.addEventListener("click", closeRandom);
+      randomAgainBtn.addEventListener("click", pickRandom);
+      randomCopyBtn.addEventListener("click", function () {
+        if (currentRandomSong) {
+          copyToClipboard(currentRandomSong.title + " - " + currentRandomSong.artist);
+        }
+      });
+      randomModal.addEventListener("click", function (e) {
+        if (e.target === randomModal) closeRandom();
+      });
+
+      searchInput.addEventListener("input", function () {
+        searchQuery = searchInput.value;
+        clearSearchBtn.classList.toggle("show", searchQuery.length > 0);
+        renderSongs();
+      });
+
+      clearSearchBtn.addEventListener("click", function () {
+        searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.remove("show");
+        renderSongs();
+        searchInput.focus();
+      });
+
+      artistSelect.addEventListener("change", function () {
+        activeArtist = artistSelect.value;
+        renderSongs();
+      });
+
+      viewGridBtn.addEventListener("click", function () {
+        viewMode = "grid";
+        viewGridBtn.classList.add("active");
+        viewListBtn.classList.remove("active");
+        renderSongs();
+      });
+
+      viewListBtn.addEventListener("click", function () {
+        viewMode = "list";
+        viewListBtn.classList.add("active");
+        viewGridBtn.classList.remove("active");
+        renderSongs();
+      });
+
+      resetFiltersBtn.addEventListener("click", function () {
+        activeCategory = "全部";
+        activeArtist = "全部歌手";
+        searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.remove("show");
+        artistSelect.value = "全部歌手";
+        renderCategories();
+        renderSongs();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && randomModal.classList.contains("show")) {
+          closeRandom();
+        }
+      });
+
+      // Init
+      initStatsAndArtists();
+      renderCategories();
+      renderSongs();
+    })();
+  </script>
+</body>
+</html>
